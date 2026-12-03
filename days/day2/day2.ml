@@ -1,4 +1,4 @@
-let file = "sample.txt"
+let file = "input.txt"
 
 let parse filename =
     let ic = open_in filename in
@@ -23,14 +23,13 @@ let parse filename =
 let () =
     let calc pos trg =
         if trg <= pos
-        then pos + ( 6 - ( pos - trg))
+        then trg + 6 - pos
         else trg - pos in
     let rec loop ls pos acc =
         match ls with
         | [] -> acc
         | h :: t ->
             let acc' = acc + calc pos h in
-            Printf.printf "Pos %d, Trg %d, Prev Res %d, New Res %d\n" pos h acc acc';
             loop t h acc'
     in loop (parse file) 0 0
-    |> Printf.printf "%d\n"
+        |> Printf.printf "%d\n";
