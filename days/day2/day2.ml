@@ -21,6 +21,12 @@ let parse filename =
     in loop []
 
 let () =
+    let parsed = parse file in
+    let sorted = List.fast_sort (fun a b ->
+        let a' = if a == 0 then 6 else a in
+        let b' = if b == 0 then 6 else b in
+        Repr.compare b' a'
+    ) parsed in
     let calc pos trg =
         if trg <= pos
         then trg + 6 - pos
@@ -31,5 +37,9 @@ let () =
         | h :: t ->
             let acc' = acc + calc pos h in
             loop t h acc'
-    in loop (parse file) 0 0
-        |> Printf.printf "%d\n";
+    in 
+    (* List.iter (fun x -> Printf.printf "%d\n" x) sorted; *)
+    loop parsed 0 0
+    |> Printf.printf "%d\n";
+    loop sorted 0 0
+    |> Printf.printf "%d\n"
