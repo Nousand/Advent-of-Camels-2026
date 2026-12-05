@@ -1,4 +1,4 @@
-# Advent-of-OCaml-2026
+# Advent of Camels 2026
 Advent of Code 2026 solved using ocaml and perl
 
 My first rodeo into the functional world, why not start with jane streets favorite: OCaml?
